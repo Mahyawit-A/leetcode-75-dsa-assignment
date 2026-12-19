@@ -1,0 +1,30 @@
+class ListNode:
+    def __init__(self,val=0,next=None):
+        self.val=val
+        self.next=next
+class Solution:
+    def pairSum(self, head:ListNode)-> int:
+        count=0
+        current=head
+        while current:
+            count+=1
+            current=current.next
+        current=head
+        for i in range(count//2):
+            current=current.next
+        prev=None
+        while current:
+            next_n=current.next
+            current.next=prev
+            prev=current
+            current=next_n
+        left=head
+        right=prev
+        maximum=0
+        while right:
+            twin_s=left.val+right.val
+            maximum=max(maximum,twin_s)
+            right=right.next
+            left=left.next
+        return maximum
+    
